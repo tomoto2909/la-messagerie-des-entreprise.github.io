@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Business Chat — Messagerie IA</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">B</span><span>Business Chat</span></div>
+        <button class="new-message" id="newConversationBtn"><span>＋</span> Nouvelle conversation</button>
+
+        <div class="sidebar-section">
+          <div class="section-title"><span>BOÎTE DE RÉCEPTION</span><span class="count" id="conversationCount">0</span></div>
+          <div class="conversation-list" id="conversationList"></div>
+        </div>
+
+        <div class="profile">
+          <div class="avatar profile-avatar">TM</div>
+          <div><strong>Thomas Martin</strong><small>Conseiller client</small></div>
+          <button class="icon-button" title="Paramètres">⚙</button>
+        </div>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="chat-header">
+          <div class="client-heading">
+            <div class="avatar" id="currentAvatar">NP</div>
+            <div><strong id="currentName">Nouvelle conversation</strong><small id="currentStatus"><span class="online-dot"></span> En ligne</small></div>
+          </div>
+          <div class="header-actions">
+            <button class="icon-button" title="Rechercher">⌕</button>
+            <button class="icon-button" title="Plus d'options">⋯</button>
+          </div>
+        </header>
+
+        <section class="messages" id="messages" aria-live="polite"></section>
+
+        <section class="composer">
+          <div class="ai-toolbar">
+            <button class="ai-button" id="generateBtn"><span>✦</span> Rédiger avec l’IA</button>
+            <select id="toneSelect" aria-label="Ton du message">
+              <option value="professionnel">Professionnel</option>
+              <option value="chaleureux">Chaleureux</option>
+              <option value="concise">Concise</option>
+              <option value="desole">Présentation d’excuses</option>
+            </select>
+          </div>
+          <div class="compose-box">
+            <textarea id="messageInput" rows="2" placeholder="Écrivez votre message..."></textarea>
+            <button class="send-button" id="sendBtn" title="Envoyer">➤</button>
+          </div>
+        </section>
+      </main>
+
+      <aside class="details-panel">
+        <div class="details-heading"><strong>Détails</strong></div>
+        <div class="client-card">
+          <div class="avatar large" id="detailsAvatar">NP</div>
+          <strong id="detailsName">Nouvelle conversation</strong>
+          <small id="detailsCompany">Client</small>
+          <div class="card-actions">
+            <button title="Appel">☎</button><button title="E-mail">✉</button><button title="Plus">⋯</button>
+          </div>
+        </div>
+        <div class="detail-section">
+          <button class="detail-row"><span>Informations</span><span>⌄</span></button>
+          <div class="detail-content">
+            <label>E-mail <strong id="detailsEmail">—</strong></label>
+            <label>Téléphone <strong id="detailsPhone">—</strong></label>
+          </div>
+        </div>
+        <div class="detail-section">
+          <button class="detail-row"><span>Pièces jointes</span><span>⌄</span></button>
+          <div class="detail-content muted">Aucune pièce jointe</div>
+        </div>
+      </aside>
+    </div>
+
+    <dialog id="newConversationDialog">
+      <form method="dialog" id="conversationForm">
+        <h2>Nouvelle conversation</h2>
+        <label>Nom du client<input id="clientName" required placeholder="Ex. Nathalie Petit" /></label>
+        <label>Entreprise<input id="clientCompany" required placeholder="Ex. Atelier Nova" /></label>
+        <label>E-mail<input id="clientEmail" type="email" placeholder="client@entreprise.fr" /></label>
+        <label>Téléphone<input id="clientPhone" placeholder="06 12 34 56 78" /></label>
+        <div class="dialog-actions"><button value="cancel" class="secondary">Annuler</button><button type="submit" class="primary">Créer</button></div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
